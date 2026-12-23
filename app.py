@@ -44,7 +44,7 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 <tr><td>Saturday</td><td>9am - 12pm</td><td>Games + Sixes Tournament</td><td>Bungoma Stadium</td></tr></table>
 <p><b>Next Match:</b> Bungoma vs Kakamega - Coming Soon!</p></div>
 
-<div class="box"><h2>Gallery</h2><p>Our team in action. We will replace these with real photos later.</p><div class="gallery"><div>Photo 1</div><div>Photo 2</div><div>Photo 3</div><div>Photo 4</div></div></div>
+<div class="box"><h2>Gallery</h2><p>Our team in action. We will replace these with real photos later.</p><div class="box"><h2>Gallery</h2><p>Our team in action.</p><div class="gallery"><img src="https://raw.githubusercontent.com/makj00774-ship-it/bungoma/main/photo1.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:12px"><img src="https://raw.githubusercontent.com/makj00774-ship-it/bungoma/main/photo2.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:12px"><img src="https://raw.githubusercontent.com/makj00774-ship-it/bungoma/main/photo3.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:12px"><img src="https://raw.githubusercontent.com/makj00774-ship-it/bungoma/main/photo4.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:12px"><img src="https://raw.githubusercontent.com/makj00774-ship-it/bungoma/main/photo5.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:12px"></div></div>
 
 <div class="box" id="drills"><h2>Drills - Practice Games</h2>
 <div class="grid">
