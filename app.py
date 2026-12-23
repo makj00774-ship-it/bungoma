@@ -97,11 +97,14 @@ def join():
     level = request.form["level"]
     format_choice = request.form["format"]
     pos = request.form.get("pos","")
-        try:
+          phone_clean = "".join([c for c in phone if c.isdigit()])[-9:]
+    try:
         with open("signups.csv", "r") as f:
             for row in csv.reader(f):
-                if row and row[1] == phone:
-                    return render_template_string(HTML, message="Karibu back! You already joined Bungoma Lacrosse. Coach will contact you soon!")
+                if row and len(row) > 1:
+                    old_clean = "".join([c for c in row[1] if c.isdigit()])[-9:]
+                    if old_clean == phone_clean and phone_clean != "":
+                        return render_template_string(HTML, message="Karibu back! You already joined Bungoma Lacrosse. Coach will contact you soon!")
     except:
         pass
     with open("signups.csv", "a", newline="") as f:
