@@ -117,6 +117,24 @@ def join():
         writer = csv.writer(f)
         writer.writerow([name, phone, age, level, format, pos])
     return render_template_string(HTML, message=f"Karibu sana {name}! We saved you. Coach will contact you soon.")
+@app.route("/clean")
+def clean():
+    try:
+        with open("signups.csv") as f:
+            rows = list(csv.reader(f))
+    except FileNotFoundError:
+        rows = []
+    seen = set()
+    unique = []
+    for r in rows:
+        if r and len(r) > 1:
+            key = "".join([c for c in r[1] if c.isdigit()])[-9:]
+            if key not in seen:
+                seen.add(key)
+                unique.append(r)
+    with open("signups.csv", "w", newline="") as f:
+        csv.writer(f).writerows(unique)
+    return f"Cleaned! {len(rows)} -> {len(unique)} players. <a href='/signups'>Back to Signups</a>"
 @app.route("/signups")
 def show_signups():
     try:
@@ -124,6 +142,15 @@ def show_signups():
             rows = list(csv.reader(f))
     except:
         rows = []
+    seen = set()
+    unique = []
+    for r in rows:
+        if r and len(r) > 1:
+            key = "".join([c for c in r[1] if c.isdigit()])[-9:]
+            if key not in seen:
+                seen.add(key)
+                unique.append(r)
+    rows = unique  
     html = "<h1>Bungoma Lacrosse - Signups</h1><a href='/'>Back Home</a><br><br><table border=1 cellpadding=10><tr><th>Name</th><th>Phone</th><th>Age</th><th>Level</th><th>Format</th><th>Position</th></tr>"
     for r in rows:
         html += "<tr>" + "".join([f"<td>{c}</td>" for c in r]) + "</tr>"
