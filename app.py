@@ -115,8 +115,8 @@ def join():
         pass
     with open("signups.csv", "a", newline="") as f:
         writer = csv.writer(f)
-  writer.writerow([name, phone, age, level, format, pos])
-    return render_template_string(HTML, message=f"Karibu sana {name}! We saved your signup. We will WhatsApp you on {phone}.")
+        writer.writerow([name, phone, age, level, format, pos])
+    return render_template_string(HTML, message=f"Karibu sana {name}! We saved you. Coach will contact you soon.")
 @app.route("/signups")
 def show_signups():
     try:
