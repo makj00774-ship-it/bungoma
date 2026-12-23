@@ -78,10 +78,11 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 <select name="format"><option>Want Sixes</option><option>Want 10-A-Side</option><option>Want Both</option></select>
 <select name="pos"><option>Position - Attack</option><option>Position - Midfield</option><option>Position - Defence</option><option>Position - Goalie</option><option>Position - I don't know yet</option></select>
 <button>Sign Me Up</button>
-<script>
-
-});
-</script>
+</form>
+{% else %}
+<div class="card"><h2>{{message}}</h2></div>
+{% endif %}
+</div>
 <footer>© 2026 Bungoma Lacrosse Club | Green • Red • Blue | Bungoma, Kenya<br>Training: Tue & Thu 4pm, Sat 9am - Bungoma Stadium</footer>
 </body></html>
 """
