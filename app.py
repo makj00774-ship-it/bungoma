@@ -94,14 +94,15 @@ def home():
 
 @app.route("/join", methods=["GET", "POST"])
 def join():
-     if request.method == "GET":
-        return render_template_string(HTML, message="") 
+    if request.method == "GET":
+        return render_template_string(HTML, message="")
     name = request.form["name"]
     phone = request.form["phone"]
     age = request.form["age"]
     level = request.form["level"]
-    format_choice = request.form.get("format", "")
-    pos = request.form.get("pos", "")
+    format = request.form["format"]
+    pos = request.form["pos"]
+    message = "Thank You!"
     phone_clean = "".join([c for c in phone if c.isdigit()])[-9:]
     try:   
         with open("signups.csv", "r") as f:
