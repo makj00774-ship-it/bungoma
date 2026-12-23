@@ -81,6 +81,7 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 <select name="level"><option>Never Played - Beginner</option><option>Played a little</option><option>Experienced</option><option>Want to be Coach</option></select>
 <select name="format"><option>Want Sixes</option><option>Want 10-A-Side</option><option>Want Both</option></select>
 <select name="pos"><option>Position - Attack</option><option>Position - Midfield</option><option>Position - Defence</option><option>Position - Goalie</option><option>Position - I don't know yet</option></select>
+<select name="gender"><option>Gender</option><option>Male</option><option>Female</option></select>
 <button>Sign Me Up</button>
 </form>
 {% else %}
@@ -105,8 +106,9 @@ def join():
     level = request.form["level"]
     format = request.form["format"]
     pos = request.form["pos"]
+    gender = request.form["gender"]
     phone_clean = "".join([c for c in phone if c.isdigit()])[-9:]
-    data = {"name": name, "phone": phone, "age": age, "level": level, "format": format, "position": pos}
+    data = {"name": name, "phone": phone, "age": age, "level": level, "format": format, "position": pos,"gender":gender}
     try:
         req = urllib.request.Request(SHEET_URL, data=json.dumps(data).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as r:
@@ -142,7 +144,7 @@ def show_signups():
     except Exception:
         rows = []
     rows = [r for r in rows if r and str(r[0]).lower() != "name"]
-    html = "<h1>Bungoma Lacrosse - Signups</h1><a href='/'>Back Home</a><br><br><table border=1 cellpadding=8><tr><th>Name</th><th>Phone</th><th>Age</th><th>Level</th><th>Format</th><th>Position</th></tr>"
+    html = "<h1>Bungoma Lacrosse - Signups</h1><a href='/'>Back Home</a><br><br><table border=1 cellpadding=8><tr><th>Name</th><th>Phone</th><th>Age</th><th>Level</th><th>Format</th><th>Position</th></th>Gender</th></tr>"
     for r in rows:
         html += "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
     html += "</table><p>Total: " + str(len(rows)) + " players</p>"
