@@ -94,8 +94,8 @@ def home():
 
 @app.route("/join", methods=["GET", "POST"])
 def join():
-        if request.method == "GET":
-        return render_template_string(HTML, message="")
+     if request.method == "GET":
+        return render_template_string(HTML, message="") 
     name = request.form["name"]
     phone = request.form["phone"]
     age = request.form["age"]
