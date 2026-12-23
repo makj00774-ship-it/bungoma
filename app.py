@@ -71,8 +71,7 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 </div></div>
 
 <div class="box" id="join"><h2>Join Bungoma Lacrosse Club</h2>
-<div class="card">{% if not message %}<form method="POST" action="/join" id="joinForm" onsubmit="localStorage.setItem('joined','yes')">
-<input name="name" placeholder="Full Name *" required>
+<div class="card">{% if not message %}<form method="POST" action="/join" id="joinForm" onsubmit="localStorage.setItem('joined','yes');">
 <input name="phone" placeholder="Phone / WhatsApp *" required>
 <input name="age" placeholder="Age *" required>
 <select name="level"><option>Never Played - Beginner</option><option>Played a little</option><option>Experienced</option><option>Want to be Coach</option></select>
