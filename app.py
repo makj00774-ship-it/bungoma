@@ -91,8 +91,10 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 def home():
     return render_template_string(HTML, message="")
 
-@app.route("/join", methods=["POST"])
+@app.route("/join", methods=["GET", "POST"])
 def join():
+        if request.method == "GET":
+        return render_template_string(HTML, message="")
     name = request.form["name"]
     phone = request.form["phone"]
     age = request.form["age"]
