@@ -35,7 +35,6 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 <div class="card"><h3>Coach 1 - Head Coach</h3><p>Name: Sidney Makotsi<br>Role: Head Coach / Sixes<br>Phone: +254798828534 </p></div>
 <div class="card red"><h3>Coach 2 - Assistant</h3><p>Name: Neville Nziya<br>Role: 10-A-Side / Defence<br>Phone: +254 184470092</p></div>
 <div class="card blue"><h3>Coach 3 - Goalie / Fitness</h3><p>Name: Marion Lelei<br>Role: Goalies & Fitness<br>phone:+254742945523</p></div>
-</div><p>Send me your real coach names and I will put them in for you.</p></div>
 
 <div class="box" id="fixtures"><h2>Training & Fixtures</h2>
 <table><tr><th>Day</th><th>Time</th><th>What We Do</th><th>Where</th></tr>
