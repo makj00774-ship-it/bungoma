@@ -97,6 +97,13 @@ def join():
     level = request.form["level"]
     format_choice = request.form["format"]
     pos = request.form.get("pos","")
+        try:
+        with open("signups.csv", "r") as f:
+            for row in csv.reader(f):
+                if row and row[1] == phone:
+                    return render_template_string(HTML, message="Karibu back! You already joined Bungoma Lacrosse. Coach will contact you soon!")
+    except:
+        pass
     with open("signups.csv", "a", newline="") as f:
         writer = csv.writer(f)
         writer.writerow([name, phone, age, level, format_choice, pos])
