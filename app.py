@@ -11,7 +11,7 @@ body{font-family:Arial;background:#f4f7f5;margin:0}
 header{background:linear-gradient(90deg,#0a7a42,#0b4db3,#d92027);color:white;padding:16px;position:sticky;top:0}
 nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold;margin:4px}
-.hero{background:#111;color:white;padding:40px 20px;text-align:center}
+.hero{background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url("https://raw.githubusercontent.com/makj00774-ship-it/bungoma/main/IMG-20261109-WA0006.jpg");background-size:cover;background-position:center;color:white;padding:80px 20px;text-align:center}
 .hero h1{font-size:36px}
 .box{max-width:900px;margin:auto;padding:20px}
 .card{background:white;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);border-top:6px solid #0a7a42}
