@@ -101,6 +101,17 @@ def join():
         writer = csv.writer(f)
         writer.writerow([name, phone, age, level, format_choice, pos])
     return render_template_string(HTML, message=f"Karibu sana {name}! We saved your signup. We will WhatsApp you on {phone}.")
-
+@app.route("/signups")
+def show_signups():
+    try:
+        with open("signups.csv", "r") as f:
+            rows = list(csv.reader(f))
+    except:
+        rows = []
+    html = "<h1>Bungoma Lacrosse - Signups</h1><a href='/'>Back Home</a><br><br><table border=1 cellpadding=10><tr><th>Name</th><th>Phone</th><th>Age</th><th>Level</th><th>Format</th><th>Position</th></tr>"
+    for r in rows:
+        html += "<tr>" + "".join([f"<td>{c}</td>" for c in r]) + "</tr>"
+    html += "</table><p>Total: " + str(len(rows)) + " players</p>"
+    return html
 if __name__ == "__main__":
     app.run(debug=True)
