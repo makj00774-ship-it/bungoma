@@ -60,9 +60,9 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 
 <div class="box"><h2>Fees - How Much To Join</h2><div class="grid">
 <div class="card"><h3>New Player</h3><p><b>Ksh 0 - First Month Free</b><br>Try lacrosse. We lend you a stick.</p></div>
-<div class="card red"><h3>Monthly Member</h3><p><b>Ksh 500 / Month</b><br>All trainings + games.</p></div>
-<div class="card blue"><h3>Student</h3><p><b>Ksh 300 / Month</b><br>For school / college players.</p></div>
-</div><p>Pay via M-Pesa: <b>07XX XXX XXX</b> - Put your number here</p></div>
+<div class="card red"><h3>Monthly Member</h3><p><b>Free / Month</b><br>All trainings + games.</p></div>
+<div class="card blue"><h3>Student</h3><p><b>Free/ Month</b><br>For school / college players.</p></div>
+</div><p><b>100% FREE - No payment needed. Just come and play!</b></p></div>
 
 <div class="box"><h2>Questions New Players Ask</h2><div class="card">
 <p><b>Q: I have never played, can I join?</b><br>A: Yes! Most of us started with zero.</p><br>
