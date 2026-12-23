@@ -71,7 +71,7 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 </div></div>
 
 <div class="box" id="join"><h2>Join Bungoma Lacrosse Club</h2>
-<div class="card">{% if not message %}<form method="POST" action="/join" id="joinForm" onsubmit="localStorage.setItem('joined','yes');">
+<div class="card">{% if not message %}<form method="POST" action="/join" id="joinForm">
 <input name="phone" placeholder="Phone / WhatsApp *" required>
 <input name="age" placeholder="Age *" required>
 <select name="level"><option>Never Played - Beginner</option><option>Played a little</option><option>Experienced</option><option>Want to be Coach</option></select>
@@ -79,11 +79,7 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 <select name="pos"><option>Position - Attack</option><option>Position - Midfield</option><option>Position - Defence</option><option>Position - Goalie</option><option>Position - I don't know yet</option></select>
 <button>Sign Me Up</button>
 <script>
-window.addEventListener('load', function(){
-if(localStorage.getItem('joined')=='yes'){
-var f=document.getElementById('joinForm');
-if(f){ f.style.display='none'; var d=document.createElement('div'); d.innerHTML="<h2>✅ Karibu back!</h2><p>You already joined Bungoma Lacrosse. Coach will contact you soon!</p>"; f.parentNode.appendChild(d); }
-}
+
 });
 </script>
 <footer>© 2026 Bungoma Lacrosse Club | Green • Red • Blue | Bungoma, Kenya<br>Training: Tue & Thu 4pm, Sat 9am - Bungoma Stadium</footer>
@@ -101,6 +97,11 @@ def join():
     age = request.form["age"]
     level = request.form["level"]
     format_choice = request.form["format"]
+        phone_clean = ''.join(filter(str.isdigit, phone))[-9:]
+    for s in signups:
+        old = ''.join(filter(str.isdigit, str(s.get("phone",""))))[-9:]
+        if old == phone_clean and old != "":
+            return render_template_string(HTML, message="✅ Karibu back! This phone number already joined Bungoma Lacrosse. Coach will contact you soon!")
     pos = request.form.get("pos","")
           phone_clean = "".join([c for c in phone if c.isdigit()])[-9:]
     try:
