@@ -1,5 +1,8 @@
 from flask import Flask, request, render_template_string
 import csv
+import urllib.request
+import json
+SHEET_URL = "https://script.google.com/macros/s/AKfycby9lVald93C9CdRHpFef3nInHbyh6eRyPJ_4y3w6aHVrTHqjKUlSsz7g6hiMQAR3lTP/exec"
 
 app = Flask(__name__)
 
@@ -102,20 +105,16 @@ def join():
     level = request.form["level"]
     format = request.form["format"]
     pos = request.form["pos"]
-    message = "Thank You!"
     phone_clean = "".join([c for c in phone if c.isdigit()])[-9:]
-    try:   
-        with open("signups.csv", "r") as f:
-            for row in csv.reader(f):
-                if row and len(row) > 1:
-                    old_clean = "".join([c for c in row[1] if c.isdigit()])[-9:]
-                    if old_clean == phone_clean and phone_clean != "":
-                        return render_template_string(HTML, message="Karibu back! You already joined Bungoma Lacrosse. Coach will contact you soon!")
-    except:
-        pass
-    with open("signups.csv", "a", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow([name, phone, age, level, format, pos])
+    data = {"name": name, "phone": phone, "age": age, "level": level, "format": format, "position": pos}
+    try:
+        req = urllib.request.Request(SHEET_URL, data=json.dumps(data).encode(), headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            result = json.loads(r.read().decode())
+        if result.get("status") == "duplicate":
+            return render_template_string(HTML, message=f"Karibu back {name}! You are already on the list.")
+    except Exception as e:
+        print("Sheet error:", e)
     return render_template_string(HTML, message=f"Karibu sana {name}! We saved you. Coach will contact you soon.")
 @app.route("/clean")
 def clean():
@@ -138,22 +137,14 @@ def clean():
 @app.route("/signups")
 def show_signups():
     try:
-        with open("signups.csv", "r") as f:
-            rows = list(csv.reader(f))
-    except:
+        with urllib.request.urlopen(SHEET_URL, timeout=10) as r:
+            rows = json.loads(r.read().decode())
+    except Exception:
         rows = []
-    seen = set()
-    unique = []
+    rows = [r for r in rows if r and str(r[0]).lower() != "name"]
+    html = "<h1>Bungoma Lacrosse - Signups</h1><a href='/'>Back Home</a><br><br><table border=1 cellpadding=8><tr><th>Name</th><th>Phone</th><th>Age</th><th>Level</th><th>Format</th><th>Position</th></tr>"
     for r in rows:
-        if r and len(r) > 1:
-            key = "".join([c for c in r[1] if c.isdigit()])[-9:]
-            if key not in seen:
-                seen.add(key)
-                unique.append(r)
-    rows = unique  
-    html = "<h1>Bungoma Lacrosse - Signups</h1><a href='/'>Back Home</a><br><br><table border=1 cellpadding=10><tr><th>Name</th><th>Phone</th><th>Age</th><th>Level</th><th>Format</th><th>Position</th></tr>"
-    for r in rows:
-        html += "<tr>" + "".join([f"<td>{c}</td>" for c in r]) + "</tr>"
+        html += "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
     html += "</table><p>Total: " + str(len(rows)) + " players</p>"
     return html
 if __name__ == "__main__":
