@@ -1,0 +1,106 @@
+from flask import Flask, request, render_template_string
+import csv
+
+app = Flask(__name__)
+
+HTML = """
+<html><head><title>Bungoma Lacrosse Club</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f4f7f5;margin:0}
+header{background:linear-gradient(90deg,#0a7a42,#0b4db3,#d92027);color:white;padding:16px;position:sticky;top:0}
+nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;margin:4px}
+.hero{background:#111;color:white;padding:40px 20px;text-align:center}
+.hero h1{font-size:36px}
+.box{max-width:900px;margin:auto;padding:20px}
+.card{background:white;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);border-top:6px solid #0a7a42}
+.card.red{border-top-color:#d92027}.card.blue{border-top-color:#0b4db3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.gallery div{background:#ddd;height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left} th{background:#111;color:white}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+button{background:#0a7a42;color:white;padding:13px;border:none;border-radius:30px;width:100%;font-size:18px;cursor:pointer}
+footer{background:#111;color:white;text-align:center;padding:18px}
+</style></head>
+<body>
+<header><nav><b>BUNGOMA LACROSSE CLUB</b><div><a href="#about">About</a><a href="#coaches">Coaches</a><a href="#fixtures">Fixtures</a><a href="#drills">Drills</a><a href="#join">Join</a></div></nav></header>
+<div class="hero"><h1>Fast. Skilled. Fearless. Bungoma.</h1><p>Home of Lacrosse Sixes & 10-A-Side in Bungoma. Beginners welcome!</p></div>
+
+<div class="box" id="about"><h2>About Us</h2><div class="card"><p>Bungoma Lacrosse Club is a family. We teach young people lacrosse, discipline, teamwork and confidence. No experience needed. We give you a stick, we teach you, you play.</p><p><b>Mission:</b> Grow lacrosse in Bungoma and give youth a chance to shine.<br><b>Vision:</b> Be the best club in Kenya and send players to national team.<br><b>Values:</b> Respect, Hard Work, Teamwork, Fun.</p></div></div>
+
+<div class="box" id="coaches"><h2>Our Coaches</h2><div class="grid">
+<div class="card"><h3>Coach 1 - Head Coach</h3><p>Name: Sidney Makotsi<br>Role: Head Coach / Sixes<br>Phone: +254798828534 </p></div>
+<div class="card red"><h3>Coach 2 - Assistant</h3><p>Name: Neville Nziya<br>Role: 10-A-Side / Defence<br>Phone: +254 184470092</p></div>
+<div class="card blue"><h3>Coach 3 - Goalie / Fitness</h3><p>Name: Marion Lelei<br>Role: Goalies & Fitness<br>phone:+254742945523</p></div>
+</div><p>Send me your real coach names and I will put them in for you.</p></div>
+
+<div class="box" id="fixtures"><h2>Training & Fixtures</h2>
+<table><tr><th>Day</th><th>Time</th><th>What We Do</th><th>Where</th></tr>
+<tr><td>Tuesday</td><td>4pm - 6pm</td><td>Stick Skills + Dodging</td><td>Bungoma Stadium</td></tr>
+<tr><td>Thursday</td><td>4pm - 6pm</td><td>Team Play - 10-A-Side</td><td>Bungoma Stadium</td></tr>
+<tr><td>Saturday</td><td>9am - 12pm</td><td>Games + Sixes Tournament</td><td>Bungoma Stadium</td></tr></table>
+<p><b>Next Match:</b> Bungoma vs Kakamega - Coming Soon!</p></div>
+
+<div class="box"><h2>Gallery</h2><p>Our team in action. We will replace these with real photos later.</p><div class="gallery"><div>Photo 1</div><div>Photo 2</div><div>Photo 3</div><div>Photo 4</div></div></div>
+
+<div class="box" id="drills"><h2>Drills - Practice Games</h2>
+<div class="grid">
+<div class="card"><h3>⚡ Sixes: 3v2 Fast Break</h3><p>3 attackers vs 2 defenders. Shoot in 10 secs. Teaches speed.</p></div>
+<div class="card red"><h3>⚡ Sixes: Pick & Roll</h3><p>Friend blocks defender, you run and shoot fast.</p></div>
+<div class="card blue"><h3>⚡ Sixes: Ground Ball War</h3><p>1v1 fight for ball on ground. Winner shoots in 5 secs.</p></div>
+<div class="card"><h3>🏟️ 10-A-Side: Clearing</h3><p>Goalie throws to friend, team moves ball up field.</p></div>
+<div class="card red"><h3>🏟️ 10-A-Side: 6v6 Offence</h3><p>Pass 3 times, then dodge, then backdoor cut and score.</p></div>
+<div class="card blue"><h3>🏟️ 10-A-Side: Face-off</h3><p>Win ball at start, run fast to score.</p></div>
+<div class="card"><h3>🥍 Both: Wall Ball Daily</h3><p>50 right, 50 left, 50 quick stick. 10 mins every day.</p></div>
+<div class="card red"><h3>💪 Fitness: Sprint + Stick</h3><p>Sprint 20m, cradle, shoot. Repeat 10 times.</p></div>
+</div></div>
+
+<div class="box"><h2>Fees - How Much To Join</h2><div class="grid">
+<div class="card"><h3>New Player</h3><p><b>Ksh 0 - First Month Free</b><br>Try lacrosse. We lend you a stick.</p></div>
+<div class="card red"><h3>Monthly Member</h3><p><b>Ksh 500 / Month</b><br>All trainings + games.</p></div>
+<div class="card blue"><h3>Student</h3><p><b>Ksh 300 / Month</b><br>For school / college players.</p></div>
+</div><p>Pay via M-Pesa: <b>07XX XXX XXX</b> - Put your number here</p></div>
+
+<div class="box"><h2>Questions New Players Ask</h2><div class="card">
+<p><b>Q: I have never played, can I join?</b><br>A: Yes! Most of us started with zero.</p><br>
+<p><b>Q: Do I need my own stick?</b><br>A: No. We lend you one for first month.</p><br>
+<p><b>Q: What should I wear?</b><br>A: Shorts, t-shirt, sports shoes, water bottle.</p>
+</div></div>
+
+<div class="box" id="join"><h2>Join Bungoma Lacrosse Club</h2>
+<div class="card"><form method="POST" action="/join">
+<input name="name" placeholder="Full Name *" required>
+<input name="phone" placeholder="Phone / WhatsApp *" required>
+<input name="age" placeholder="Age *" required>
+<select name="level"><option>Never Played - Beginner</option><option>Played a little</option><option>Experienced</option><option>Want to be Coach</option></select>
+<select name="format"><option>Want Sixes</option><option>Want 10-A-Side</option><option>Want Both</option></select>
+<select name="pos"><option>Position - Attack</option><option>Position - Midfield</option><option>Position - Defence</option><option>Position - Goalie</option><option>Position - I don't know yet</option></select>
+<button>Sign Me Up</button>
+</form><p><b>{{ message }}</b></p></div></div>
+
+<footer>© 2026 Bungoma Lacrosse Club | Green • Red • Blue | Bungoma, Kenya<br>Training: Tue & Thu 4pm, Sat 9am - Bungoma Stadium</footer>
+</body></html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(HTML, message="")
+
+@app.route("/join", methods=["POST"])
+def join():
+    name = request.form["name"]
+    phone = request.form["phone"]
+    age = request.form["age"]
+    level = request.form["level"]
+    format_choice = request.form["format"]
+    pos = request.form.get("pos","")
+    with open("signups.csv", "a", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([name, phone, age, level, format_choice, pos])
+    return render_template_string(HTML, message=f"Karibu sana {name}! We saved your signup. We will WhatsApp you on {phone}.")
+
+if __name__ == "__main__":
+    app.run(debug=True)
