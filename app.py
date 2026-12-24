@@ -199,7 +199,7 @@ def profile():
     return f"""
     <div style="font-family:Arial;max-width:420px;margin:40px auto;padding:24px;border-radius:16px;background:#0a5c2e;color:white">
     <h1>Karibu, {me[0]}!</h1>
-    <div style="background:#fff8dc;padding:12px;border-radius:10px;margin:12px 0">
+    <div style="background:#fff8dc;color:#111;padding:12px;border-radius:10px;margin:12px 0">
 <h3 style="margin:0">📢 Team Announcements</h3>
 {notices}
 </div>
