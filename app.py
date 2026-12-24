@@ -28,9 +28,11 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left} th{background:#
 input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
 button{background:#0a7a42;color:white;padding:13px;border:none;border-radius:30px;width:100%;font-size:18px;cursor:pointer}
 footer{background:#111;color:white;text-align:center;padding:18px}
+.burger{display:none;background:none;font-size:28px;padding:0;cursor:pointer}
+@media(max-width:700px){.burger{display:block}nav{position:relative}#menu{display:none;position:absolute;top:55px;right:10px;background:#0a5c2e;padding:15px;border-radius:10px;z-index:9}#menu.open{display:block}#menu a{display:block;margin:12px 0}}
 </style></head>
 <body>
-<header><nav><b>BUNGOMA LACROSSE CLUB</b><div><a href="#about">About</a><a href="#coaches">Coaches</a><a href="#fixtures">Fixtures</a><a href="#drills">Drills</a><a href="#join">Join</a><a href="/login">Login</a></div></nav></header>
+<header><nav><b>BUNGOMA LACROSSE CLUB</b><button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button><div id="menu"><a href="#about">About</a><a href="#coaches">Coaches</a><a href="#fixtures">Fixtures</a><a href="#drills">Drills</a><a href="#join">Join</a><a href="/login">Login</a></div></nav></header>
 <div class="hero"><h1>Fast. Skilled. Fearless. Bungoma.</h1><p>Home of Lacrosse Sixes & 10-A-Side in Bungoma. Beginners welcome!</p></div>
 
 <div class="box" id="about"><h2>About Us</h2><div class="card"><p>Bungoma Lacrosse Club is a family. We teach young people lacrosse, discipline, teamwork and confidence. No experience needed. We give you a stick, we teach you, you play.</p><p><b>Mission:</b> Grow lacrosse in Bungoma and give youth a chance to shine.<br><b>Vision:</b> Be the best club in Kenya and send players to national team.<br><b>Values:</b> Respect, Hard Work, Teamwork, Fun.</p></div></div>
