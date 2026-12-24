@@ -29,7 +29,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc
 button{background:#0a7a42;color:white;padding:13px;border:none;border-radius:30px;width:100%;font-size:18px;cursor:pointer}
 footer{background:#111;color:white;text-align:center;padding:18px}
 .burger{display:none;background:none;font-size:28px;padding:0;cursor:pointer}
-@media(max-width:700px){nav{flex-wrap:nowrap}nav b{font-size:16px}.burger{display:block}nav{position:relative}#menu{display:none;position:absolute;top:55px;right:10px;background:#0a5c2e;padding:15px;border-radius:10px;z-index:9}#menu.open{display:block}#menu a{display:block;margin:12px 0}}
+@media(max-width:700px){.hero h1{font-size:28px;line-height:1.2}nav{flex-wrap:nowrap}nav b{font-size:16px}.burger{display:block}nav{position:relative}#menu{display:none;position:absolute;top:55px;right:10px;background:#0a5c2e;padding:15px;border-radius:10px;z-index:9}#menu.open{display:block}#menu a{display:block;margin:12px 0}}
 </style></head>
 <body>
 <header><nav><b>BUNGOMA LACROSSE CLUB</b><button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button><div id="menu"><a href="#about">About</a><a href="#coaches">Coaches</a><a href="#fixtures">Fixtures</a><a href="#drills">Drills</a><a href="#join">Join</a><a href="/login">Login</a></div></nav></header>
