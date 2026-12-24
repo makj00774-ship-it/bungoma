@@ -3,8 +3,7 @@ import csv
 import urllib.request
 import json
 from werkzeug.security import generate_password_hash, check_password_hash
-SHEET_URL = "https://script.google.com/macros/s/AKfycby9lVald93C9CdRHpFef3nInHbyh6eRyPJ_4y3w6aHVrTHqjKUlSsz7g6hiMQAR3lTP/exec"
-
+SHEET_URL = "https://script.google.com/macros/s/AKfycbyUj8U3Ehoq4VW5hkNPs4kuOB9kWZcbaaalIGwUQ-iFAkgQOXOvzPRYMfa6ZyL8RPSF/exec"
 app = Flask(__name__)
 app.secret_key = "bungoma-lacrosse-secret-change-me"
 
@@ -190,8 +189,8 @@ def profile():
     <h1>Karibu, {me[0]}!</h1>
     <p><b>Phone:</b> {me[1]}</p>
     <p><b>Age:</b> {me[2]}</p>
-    <p><b>School/Club:</b> {me[3]}</p>
-    <p><b>Ward:</b> {me[4]}</p>
+    <p><b>Level:</b> {me[3]}</p>
+    <p><b>Format:</b> {me[4]}</p>
     <p><b>Position:</b> {me[5]}</p>
     <p><b>Gender:</b> {me[6]}</p>
     <p><a style="color:#ffd700" href="/">Home</a> | <a style="color:#ffd700" href="/logout">Logout</a></p>
