@@ -6,6 +6,10 @@ from werkzeug.security import generate_password_hash, check_password_hash
 SHEET_URL = "https://script.google.com/macros/s/AKfycbyUj8U3Ehoq4VW5hkNPs4kuOB9kWZcbaaalIGwUQ-iFAkgQOXOvzPRYMfa6ZyL8RPSF/exec"
 app = Flask(__name__)
 app.secret_key = "bungoma-lacrosse-secret-change-me"
+ANNOUNCEMENTS = [
+    "Welcome to Bungoma Lacrosse Club! Training updates will appear here.",
+    "Bring water and arrive 15 minutes early for training.",
+]
 
 HTML = """
 <html><head><title>Bungoma Lacrosse Club</title>
@@ -190,10 +194,15 @@ def profile():
         data = json.dumps({"action":"update","phone_clean":session["phone"],"age":request.form.get("age",""),"level":request.form.get("level",""),"format":request.form.get("format",""),"position":request.form.get("position",""),"gender":request.form.get("gender","")}).encode()
         req = urllib.request.Request(SHEET_URL, data=data, headers={"Content-Type":"application/json"})
         urllib.request.urlopen(req, timeout=10)
-        return redirect("/profile")   
+        return redirect("/profile")
+    notices = "".join("<p>📢 " + a + "</p>" for a in ANNOUNCEMENTS)    
     return f"""
     <div style="font-family:Arial;max-width:420px;margin:40px auto;padding:24px;border-radius:16px;background:#0a5c2e;color:white">
     <h1>Karibu, {me[0]}!</h1>
+    <div style="background:#fff8dc;padding:12px;border-radius:10px;margin:12px 0">
+<h3 style="margin:0">📢 Team Announcements</h3>
+{notices}
+</div>
     <p><b>Phone:</b> {me[1]}</p>
     <p><b>Age:</b> {me[2]}</p>
     <p><b>Level:</b> {me[3]}</p>
