@@ -174,7 +174,7 @@ def login():
         return "Phone not found. <a href='/'>Sign up first</a>"
     return "<h1>Login</h1><form method='post'><input name='phone' placeholder='Phone Number' required><br><input type='password' name='password' placeholder='Password' required><br><button>Login</button></form><p>No account? <a href='/'>Sign up</a></p>"
 
-@app.route("/profile")
+@app.route('/profile', methods=['GET','POST'])
 def profile():
     if "phone" not in session:
         return redirect("/login")
@@ -186,6 +186,11 @@ def profile():
     me = next((r for r in rows if len(r) > 6 and "".join(c for c in str(r[1]) if c.isdigit())[-9:] == session["phone"]), None)
     if not me:
         return redirect("/login")
+    if request.method == "POST":
+        data = json.dumps({"action":"update","phone_clean":session["phone"],"age":request.form.get("age",""),"level":request.form.get("level",""),"format":request.form.get("format",""),"position":request.form.get("position",""),"gender":request.form.get("gender","")}).encode()
+        req = urllib.request.Request(SHEET_URL, data=data, headers={"Content-Type":"application/json"})
+        urllib.request.urlopen(req, timeout=10)
+        return redirect("/profile")   
     return f"""
     <div style="font-family:Arial;max-width:420px;margin:40px auto;padding:24px;border-radius:16px;background:#0a5c2e;color:white">
     <h1>Karibu, {me[0]}!</h1>
@@ -195,6 +200,15 @@ def profile():
     <p><b>Format:</b> {me[4]}</p>
     <p><b>Position:</b> {me[5]}</p>
     <p><b>Gender:</b> {me[6]}</p>
+    <h3>Edit Profile</h3>
+<form method="post">
+<p>Age<br><input name="age" value="{me[2]}" style="width:100%;padding:10px"></p>
+<p>Level<br><input name="level" value="{me[3]}" style="width:100%;padding:10px"></p>
+<p>Format<br><input name="format" value="{me[4]}" style="width:100%;padding:10px"></p>
+<p>Position<br><input name="position" value="{me[5]}" style="width:100%;padding:10px"></p>
+<p>Gender<br><input name="gender" value="{me[6]}" style="width:100%;padding:10px"></p>
+<button style="width:100%;padding:12px;background:#ffd700;border:0;font-weight:bold">Save Changes</button>
+</form>
     <p><a style="color:#ffd700" href="/">Home</a> | <a style="color:#ffd700" href="/logout">Logout</a></p>
     </div>
     """
