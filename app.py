@@ -177,7 +177,26 @@ def login():
 def profile():
     if "phone" not in session:
         return redirect("/login")
-    return f"<h1>Karibu, {session['name']}!</h1><p>Phone: {session['phone']}</p><a href='/'>Home</a> | <a href='/logout'>Logout</a>"
+    try:
+        with urllib.request.urlopen(SHEET_URL, timeout=10) as r:
+            rows = json.loads(r.read().decode())
+    except Exception:
+        rows = []
+    me = next((r for r in rows if len(r) > 6 and "".join(c for c in str(r[1]) if c.isdigit())[-9:] == session["phone"]), None)
+    if not me:
+        return redirect("/login")
+    return f"""
+    <div style="font-family:Arial;max-width:420px;margin:40px auto;padding:24px;border-radius:16px;background:#0a5c2e;color:white">
+    <h1>Karibu, {me[0]}!</h1>
+    <p><b>Phone:</b> {me[1]}</p>
+    <p><b>Age:</b> {me[2]}</p>
+    <p><b>School/Club:</b> {me[3]}</p>
+    <p><b>Ward:</b> {me[4]}</p>
+    <p><b>Position:</b> {me[5]}</p>
+    <p><b>Gender:</b> {me[6]}</p>
+    <p><a style="color:#ffd700" href="/">Home</a> | <a style="color:#ffd700" href="/logout">Logout</a></p>
+    </div>
+    """
 
 @app.route("/logout")
 def logout():
