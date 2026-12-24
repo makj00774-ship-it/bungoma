@@ -30,7 +30,7 @@ button{background:#0a7a42;color:white;padding:13px;border:none;border-radius:30p
 footer{background:#111;color:white;text-align:center;padding:18px}
 </style></head>
 <body>
-<header><nav><b>BUNGOMA LACROSSE CLUB</b><div><a href="#about">About</a><a href="#coaches">Coaches</a><a href="#fixtures">Fixtures</a><a href="#drills">Drills</a><a href="#join">Join</a></div></nav></header>
+<header><nav><b>BUNGOMA LACROSSE CLUB</b><div><a href="#about">About</a><a href="#coaches">Coaches</a><a href="#fixtures">Fixtures</a><a href="#drills">Drills</a><a href="#join">Join</a><a href="/login">Login</a></div></nav></header>
 <div class="hero"><h1>Fast. Skilled. Fearless. Bungoma.</h1><p>Home of Lacrosse Sixes & 10-A-Side in Bungoma. Beginners welcome!</p></div>
 
 <div class="box" id="about"><h2>About Us</h2><div class="card"><p>Bungoma Lacrosse Club is a family. We teach young people lacrosse, discipline, teamwork and confidence. No experience needed. We give you a stick, we teach you, you play.</p><p><b>Mission:</b> Grow lacrosse in Bungoma and give youth a chance to shine.<br><b>Vision:</b> Be the best club in Kenya and send players to national team.<br><b>Values:</b> Respect, Hard Work, Teamwork, Fun.</p></div></div>
