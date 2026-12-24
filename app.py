@@ -1,10 +1,12 @@
-from flask import Flask, request, render_template_string
+from flask import Flask, request, render_template_string, session, redirect
 import csv
 import urllib.request
 import json
+from werkzeug.security import generate_password_hash, check_password_hash
 SHEET_URL = "https://script.google.com/macros/s/AKfycby9lVald93C9CdRHpFef3nInHbyh6eRyPJ_4y3w6aHVrTHqjKUlSsz7g6hiMQAR3lTP/exec"
 
 app = Flask(__name__)
+app.secret_key = "bungoma-lacrosse-secret-change-me"
 
 HTML = """
 <html><head><title>Bungoma Lacrosse Club</title>
@@ -82,6 +84,7 @@ footer{background:#111;color:white;text-align:center;padding:18px}
 <select name="format"><option>Want Sixes</option><option>Want 10-A-Side</option><option>Want Both</option></select>
 <select name="pos"><option>Position - Attack</option><option>Position - Midfield</option><option>Position - Defence</option><option>Position - Goalie</option><option>Position - I don't know yet</option></select>
 <select name="gender"><option>Gender</option><option>Male</option><option>Female</option></select>
+<input type="password" name="password" placeholder="Create Password *" required>
 <button>Sign Me Up</button>
 </form>
 {% else %}
@@ -107,8 +110,9 @@ def join():
     format = request.form["format"]
     pos = request.form["pos"]
     gender = request.form["gender"]
+    password = generate_password_hash(request.form["password"])
     phone_clean = "".join([c for c in phone if c.isdigit()])[-9:]
-    data = {"name": name, "phone": phone, "age": age, "level": level, "format": format, "position": pos,"gender":gender}
+    data = {"name": name, "phone": phone, "age": age, "level": level, "format": format, "position": pos,"gender":gender,"password":password, "phone_clean": phone_clean}
     try:
         req = urllib.request.Request(SHEET_URL, data=json.dumps(data).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as r:
@@ -149,5 +153,35 @@ def show_signups():
         html += "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
     html += "</table><p>Total: " + str(len(rows)) + " players</p>"
     return html
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        phone_clean = "".join(c for c in request.form["phone"] if c.isdigit())[-9:]
+        try:
+            with urllib.request.urlopen(SHEET_URL, timeout=10) as r:
+                rows = json.loads(r.read().decode())
+        except Exception:
+            rows = []
+        for r in rows:
+            if len(r) > 7 and "".join(c for c in str(r[1]) if c.isdigit())[-9:] == phone_clean:
+                if r[7] and check_password_hash(str(r[7]), request.form["password"]):
+                    session["phone"] = phone_clean
+                    session["name"] = r[0]
+                    return redirect("/profile")
+                return "Wrong password. <a href='/login'>Try again</a>"
+        return "Phone not found. <a href='/'>Sign up first</a>"
+    return "<h1>Login</h1><form method='post'><input name='phone' placeholder='Phone Number' required><br><input type='password' name='password' placeholder='Password' required><br><button>Login</button></form><p>No account? <a href='/'>Sign up</a></p>"
+
+@app.route("/profile")
+def profile():
+    if "phone" not in session:
+        return redirect("/login")
+    return f"<h1>Karibu, {session['name']}!</h1><p>Phone: {session['phone']}</p><a href='/'>Home</a> | <a href='/logout'>Logout</a>"
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/login")
 if __name__ == "__main__":
     app.run(debug=True)
